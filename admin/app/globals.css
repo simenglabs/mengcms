@@ -1,0 +1,201 @@
+@import "tailwindcss";
+/* Only our two custom themes are enabled — unique names so DaisyUI's built-in
+   light/dark can't override them. */
+@plugin "daisyui" {
+  themes: mengcms --default, mengcmsdark --prefersdark;
+}
+
+/* Custom DaisyUI themes mapped to the MengCMS emerald/forest palette so every
+   DaisyUI component (btn, input, checkbox, select, badge, card, table, menu…)
+   is on-brand. data-theme is "mengcms" / "mengcmsdark". */
+@plugin "daisyui/theme" {
+  name: "mengcms";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f6f2;
+  --color-base-300: #e5e9e2;
+  --color-base-content: #0d1512;
+  --color-primary: #0e7a3e;
+  --color-primary-content: #ffffff;
+  --color-secondary: #111a24;
+  --color-secondary-content: #ffffff;
+  --color-accent: #22c55e;
+  --color-accent-content: #06210f;
+  --color-neutral: #1e2b39;
+  --color-neutral-content: #ffffff;
+  --color-info: #0e7490;
+  --color-info-content: #ffffff;
+  --color-success: #0e7a3e;
+  --color-success-content: #ffffff;
+  --color-warning: #b45309;
+  --color-warning-content: #ffffff;
+  --color-error: #c0344a;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --border: 1px;
+}
+@plugin "daisyui/theme" {
+  name: "mengcmsdark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #121b16;
+  --color-base-200: #0c1310;
+  --color-base-300: #24302a;
+  --color-base-content: #e7ede9;
+  --color-primary: #2fae67;
+  --color-primary-content: #06210f;
+  --color-secondary: #1e2b39;
+  --color-secondary-content: #e7ede9;
+  --color-accent: #3ec079;
+  --color-accent-content: #06210f;
+  --color-neutral: #24302a;
+  --color-neutral-content: #e7ede9;
+  --color-info: #38bdf8;
+  --color-info-content: #06210f;
+  --color-success: #3ec079;
+  --color-success-content: #06210f;
+  --color-warning: #d99a3e;
+  --color-warning-content: #1a0b0e;
+  --color-error: #e5647a;
+  --color-error-content: #1a0b0e;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --border: 1px;
+}
+
+/* MengCMS design system — emerald/forest green signature (inspired by the Leaso
+   CRM/CMS palette): deep green accents, a dark ink-navy for contrast surfaces,
+   warm off-white page, large rounded cards, two-tone display headings. */
+@theme {
+  --color-bg: #f3f6f2;
+  --color-surface: #ffffff;
+  --color-border: #e5e9e2;
+  --color-ink: #0d1512;
+  --color-muted: #58635c;
+  --color-faint: #97a29a;
+
+  --color-brand: #0e7a3e;        /* primary emerald */
+  --color-brand-ink: #0a5b2e;    /* hover / darker */
+  --color-brand-bright: #22c55e; /* gradient highlight */
+  --color-brand-soft: #e3f3e9;   /* soft chips / active bg */
+
+  --color-navy: #111a24;         /* dark contrast card */
+  --color-navy-ink: #1e2b39;
+
+  --color-published: #0e7a3e;
+  --color-published-soft: #e3f3e9;
+  --color-danger: #c0344a;
+
+  --font-sans: var(--font-app-sans);
+  --font-mono: var(--font-app-mono);
+
+  --radius: 0.875rem;
+}
+
+/* Dark theme: redefine the design tokens. Every utility (bg-surface, text-ink,
+   border-border, …) reads these vars, so overriding them flips the whole UI.
+   ponytail: components using hardcoded hex (bg-[#eef1ec], code blocks) stay put;
+   migrate those to tokens if they need to theme. */
+:root[data-theme="mengcmsdark"] {
+  --color-bg: #0c1310;
+  --color-surface: #121b16;
+  --color-border: #24302a;
+  --color-ink: #e7ede9;
+  --color-muted: #9baba1;
+  --color-faint: #6c7972;
+
+  --color-brand: #2fae67;
+  --color-brand-ink: #3ec079;
+  --color-brand-soft: #16311f;
+
+  --color-published: #3ec079;
+  --color-published-soft: #16311f;
+  --color-danger: #e5647a;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Two-tone display heading: base ink, accent green. */
+.display {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+.display .accent {
+  color: var(--color-brand);
+}
+
+/* Emerald→navy stat cards, Leaso-style. */
+.card-green {
+  background: linear-gradient(150deg, #1aa856 0%, #0e7a3e 55%, #0a5b2e 100%);
+}
+.card-navy {
+  background: linear-gradient(150deg, #1e2b39 0%, #111a24 100%);
+}
+
+/* Quill (richtext field): fit the snow theme to our tokens, light + dark. */
+.quill-mengcms .ql-toolbar {
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.quill-mengcms .ql-container {
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  background: var(--color-surface);
+}
+.quill-mengcms .ql-editor {
+  min-height: 200px;
+  color: var(--color-ink);
+}
+.quill-mengcms .ql-editor.ql-blank::before {
+  color: var(--color-faint);
+  font-style: normal;
+}
+/* Dark theme: recolour the snow toolbar icons/pickers (default is near-black). */
+:root[data-theme="mengcmsdark"] .quill-mengcms .ql-stroke {
+  stroke: var(--color-muted);
+}
+:root[data-theme="mengcmsdark"] .quill-mengcms .ql-fill {
+  fill: var(--color-muted);
+}
+:root[data-theme="mengcmsdark"] .quill-mengcms .ql-picker,
+:root[data-theme="mengcmsdark"] .quill-mengcms button {
+  color: var(--color-muted);
+}
+:root[data-theme="mengcmsdark"] .quill-mengcms .ql-picker-options {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.quill-mengcms .ql-toolbar button:hover .ql-stroke,
+.quill-mengcms .ql-toolbar button.ql-active .ql-stroke {
+  stroke: var(--color-brand);
+}
+.quill-mengcms .ql-toolbar button:hover .ql-fill,
+.quill-mengcms .ql-toolbar button.ql-active .ql-fill {
+  fill: var(--color-brand);
+}
+
+/* Quality floor: visible keyboard focus, honoured reduced-motion. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

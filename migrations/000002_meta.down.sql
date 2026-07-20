@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS fields;
+DROP TABLE IF EXISTS content_types;

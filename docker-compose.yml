@@ -1,0 +1,49 @@
+# MengCMS — one-command local stack: database + backend + admin UI.
+#   docker compose up -d
+# then open http://localhost:3000 and create your first (super admin) account.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mengcms
+      POSTGRES_PASSWORD: mengcms
+      POSTGRES_DB: mengcms
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mengcms"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: .
+    environment:
+      DATABASE_URL: postgres://mengcms:mengcms@db:5432/mengcms?sslmode=disable
+      JWT_SECRET: change-me-in-production
+      PORT: "8080"
+      DELIVERY_PORT: "8081"
+      MEDIA_DIR: /data/media
+    volumes:
+      - media-data:/data/media
+    ports:
+      - "8080:8080" # management API
+      - "8081:8081" # public delivery API
+    depends_on:
+      db:
+        condition: service_healthy
+
+  admin:
+    build:
+      context: ./admin
+      args:
+        API_URL: http://backend:8080
+        DELIVERY_URL: http://backend:8081
+    ports:
+      - "3000:3000" # admin UI
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
+  media-data:

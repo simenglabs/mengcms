@@ -1,0 +1,30 @@
+# --- Secrets & environment ---
+.env
+.env.*
+!.env.example
+
+# --- Go backend ---
+/gocms
+/server
+*.exe
+/media-store/
+/pgdata/
+
+# --- Node / Next.js (admin) ---
+node_modules/
+admin/.next/
+admin/out/
+admin/build/
+admin/.vercel/
+*.tsbuildinfo
+admin/next-env.d.ts
+
+# --- OS / editor ---
+.DS_Store
+*.pem
+*.log
+Thumbs.db
+
+# --- Agent / local config ---
+.claude/
+CLAUDE.md
